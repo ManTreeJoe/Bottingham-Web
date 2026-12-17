@@ -1683,6 +1683,15 @@ for(const el of document.querySelectorAll('[data-portrait]'))el.innerHTML=pixelB
  action.onclick=()=>{assign(crew[current]);following=true}
  map.addEventListener('pointerdown',()=>{following=false})
  map.addEventListener('wheel',()=>{following=false},{passive:true})
+ const overview=document.querySelector('#overview')
+ function zoom(full){
+  map.classList.toggle('overview',full)
+  overview.setAttribute('aria-pressed',String(full))
+  overview.textContent=full?'Zoom in':'Full map'
+  if(!full)focusWorker(crew[current])
+ }
+ overview.onclick=()=>zoom(!map.classList.contains('overview'))
+ document.querySelector('#follow').onclick=()=>{zoom(false);following=true}
  function focusWorker(b){
   const left=stage.offsetWidth*(b.x+360)/1440-map.clientWidth/2
   map.scrollTo({left,behavior:motion.matches?'instant':'smooth'})
@@ -1827,4 +1836,16 @@ for(const el of document.querySelectorAll('[data-portrait]'))el.innerHTML=pixelB
   paint=villageArt(canvas,...images)
   requestAnimationFrame(frame)
  }).catch(()=>{map.hidden=true;detail.textContent='The village could not load. Refresh to try again.'})
+})()
+;(()=>{
+ const menu=document.querySelector('#menu'),nav=document.querySelector('#mobileNav')
+ function expand(open){
+  menu.setAttribute('aria-expanded',String(open))
+  menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')
+  nav.hidden=!open
+ }
+ menu.onclick=()=>expand(nav.hidden)
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))expand(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){expand(false);menu.focus()}})
+ if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 })()

@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174738">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bottingham">
 <title>Bottingham · A little village for your AI agents</title>
 <meta name="description" content="Turn AI tasks into a living medieval village. Meet the bots in an interactive demo, then bring them to your Windows or Mac desktop.">
 <link rel="icon" href="/crest.svg">
@@ -18,7 +22,8 @@
 <nav aria-label="Main"><a href="#village">Live demo</a><a href="#guide">How it works</a><a href="#faq">FAQ</a></nav>
 <div class="actions"><button id="skyToggle" aria-label="Switch to night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13A9 9 0 1 1 11 3.2 7 7 0 0 0 20.8 13Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <a class="cta" href="#download">Download<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
-</div></header>
+<button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div><nav id="mobileNav" aria-label="Mobile" hidden><a href="#village">Live demo</a><a href="#guide">How it works</a><a href="#install">Add to Home Screen</a><a href="#download">Desktop downloads</a><a href="#faq">FAQ</a></nav></header>
 <main>
 <section id="hero">
 <div id="valley" aria-hidden="true"><canvas width="2172" height="724"></canvas></div><div id="workers"></div>
@@ -31,6 +36,7 @@
 </section>
 <section class="wrap tour" id="village">
 <div class="sectionTitle"><div><small><b></b> Interactive demo</small><h2>Meet the villagers</h2></div><p>Pick a bot to see its task, or grab one and give it a toss. The village runs on sample tasks.</p></div>
+<div class="mapTools"><span>Swipe to explore</span><button id="overview" aria-pressed="false">Full map</button><button id="follow">Find bot</button></div>
 <div class="scene"><div id="demoMap"><canvas id="demoCanvas" aria-label="Village with sample bot activity"></canvas></div><div id="demoDetail"></div></div>
 <noscript>Enable JavaScript to try the village demo.</noscript>
 </section>
@@ -42,6 +48,8 @@
 <article><div data-portrait="23112333"></div><h3>Follow the work</h3><p>A bot that reports a build heads to the forge. A writing task takes it to the scriptorium. Select a villager to read the latest update.</p></article>
 <article><div data-portrait="17413412"></div><h3>Let them roam</h3><p>Bring your bots onto your desktop. They perch on windows and nap when you’re away. Toss one across the screen without interrupting its work.</p></article>
 </div></section>
+<section id="install" class="wrap"><img width="62" height="62" src="/icon-180.png" alt=""><div><h3>Take the village with you</h3><p>Save this interactive demo to your Home Screen for offline visits.</p>
+<details><summary>How to install</summary><p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open Chrome’s menu and choose Install app or Add to Home screen. Let the village load online first.</p></details></div></section>
 <section id="download"><div class="wrap">
 <div class="kicker"><i></i>Desktop app<i></i></div><h2>Bring the village home</h2>
 <div class="platforms">
