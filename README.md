@@ -1,19 +1,15 @@
 # Bottingham Web
 
-The marketing site and interactive village run entirely in the browser. The demo uses sample tasks. Desktop downloads link to the latest public Bottingham-Releases release.
+The coming-soon page lives at https://bottingham.com/. The interactive sample village lives at /demo/. Both use the same artwork. Nothing on this site signs in, stores a mailing list or connects to a local installation.
 
-## Cloudflare Pages
+## Deployment
 
-Import ManTreeJoe/Bottingham-Web using the GitHub integration. Select main for production, None for the framework preset and public for the build output directory. Leave the build command blank. Enable automatic production deployments and branch previews. No tokens or backend services are needed in the repository.
+Cloudflare Workers Builds tracks main on ManTreeJoe/Bottingham-Web and deploys with `npx wrangler deploy`. The four custom domains are declared in wrangler.jsonc. Cloudflare issues TLS certificates when it attaches each hostname. The build identity needs access to these zones. Do not put credentials in the repo.
 
-Edit public/index.html for copy, public/realm.css for styles and public/realm.js for animation and demo logic. Check a preview before merging to main. For local development run `python3 -m http.server 8000 --directory public`.
+Run `node --test entry.test.mjs` and `npx wrangler deploy --dry-run` before publishing. Run `npx wrangler dev` locally to exercise document routing and the static asset binding. Verify both themes, narrow screens, /demo/#village and offline relaunch. Bump the cache version in public/sw.js for each asset change.
 
-Keep the desktop application, personal data and credentials out of this repository.
+## Hosted service boundary
 
-## Cloudflare Workers Builds
+The .work domain is reserved for a future optional service. For now its document routes and both www aliases issue temporary redirects to .com. Redirects discard query strings. Static assets remain on the CDN. There is no database, AI runtime, account system, file upload or billing infrastructure here.
 
-For the bottingham-web Worker, connect this repository under Settings → Builds with main as the production branch. Leave the build command empty and deploy with `npx wrangler deploy` from the repository root. The Wrangler configuration serves only public/. Use either Workers Builds or Pages for a given domain.
-
-## Phone demo
-
-The mobile menu includes installation help. The service worker caches only the listed public assets and checks for newer files when online. Add new required files to public/sw.js and increment the cache version when changing the offline asset list.
+When the local release has repeat use, test hosting on a separate staging Worker and hostname with synthetic data. Budget and gate storage per tenant, require explicit project pairing, test isolation and restore, and make local export and deletion work before inviting testers. Separate production cookies, credentials and caches from the demo. Remove .work routes here only when the replacement service is ready. Never copy desktop sessions or local configuration into public/.

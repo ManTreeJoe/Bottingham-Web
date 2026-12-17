@@ -1,0 +1,59 @@
+/* Reserve the native scrollbar even on short screens without adding a
+   blank stripe on overlay-scrollbar devices. */
+html { scrollbar-gutter: auto; overflow-y: scroll }
+.bar { display: flex; height: clamp(64px, 5.5vw, 82px) }
+.bar nav { display: flex; gap: clamp(18px, 2.5vw, 42px) }
+#hero { height: max(432px, 33.333vw); overflow: hidden }
+#hero::after { display: none }
+.heroCopy { margin-top: max(32px, 2.7vw); text-shadow: 0 1px 14px var(--paper) }
+.heroCopy::before { display: none }
+.heroCopy h1 { font-size: clamp(60px, 5.35vw, 120px); line-height: 1; margin: .21em 0 .23em; letter-spacing: -.053em }
+.heroCopy p { max-width: 21em; font-size: clamp(17px, 1.32vw, 26px) }
+.heroCopy .cta { margin-top: 1.3em; padding: .86em 1.65em }
+.kicker { color: var(--accent); letter-spacing: .22em }
+#how { display: grid; grid-template-columns: repeat(3,1fr); padding: clamp(48px, 4vw, 74px) 0; text-align: center }
+#how article { padding-inline: 7%; position: relative }
+#how article+article::before { content: ""; position: absolute; inset: 5% auto 5% 0; width: 1px; background: linear-gradient(transparent,var(--line) 30% 70%,transparent) }
+#how [data-portrait] { width: 56px; height: 62px; margin: 0 auto 14px; filter: drop-shadow(0 3px 2px #70391520) }
+#how h2 { font-size: clamp(25px, 2vw, 32px); margin-bottom: .48em }
+#how p { margin: auto; max-width: 32ch; color: var(--muted); text-wrap: balance }
+#faq { text-align: center; padding: 0 0 74px }
+#faq .kicker { font-size: 24px; margin-bottom: 32px; letter-spacing: 0 }
+#faq .kicker i { width: 85px }
+#faq a { text-decoration: underline; text-underline-offset: 3px }
+footer { font-weight: 600 }
+@media (max-width: 1210px) {
+  .heroCopy { isolation: isolate }
+  .heroCopy::before { content: ""; display: block; position: absolute; z-index: -1; inset: -25% -33%; background: radial-gradient(ellipse, color-mix(in srgb, var(--paper) 90%, transparent) 18%,transparent 72%) }
+}
+@media (max-width: 840px) {
+  #how { grid-template-columns: 1fr; gap: 35px; max-width: 460px }
+  #how article { padding: 0; display: grid; column-gap: 16px; grid-template-columns: 56px 1fr; text-align: left }
+  #how article+article::before { display: none }
+  #how [data-portrait] { grid-row: span 2 }
+  #how p { margin: 0; max-width: none; text-wrap: pretty }
+  #how h2 { margin-bottom: .3em }
+  .heroCopy h1 { font-size: clamp(45px, 9vw, 60px) }
+  #hero { height: 520px }
+  #valley, #workers { inset: auto 0 0; height: 345px }
+  #valley { mask-image: linear-gradient(transparent, black 55%) }
+  .heroCopy::before { display: none }
+  .heroCopy p { font-size: 17px }
+  #hero { background: linear-gradient(var(--paper) 30%, color-mix(in srgb, var(--paper) 40%, #e7bc7c)) }
+  .heroCopy { margin-top: 40px }
+}
+@media (max-width: 590px) {
+  .bar nav a:first-child { display: none }
+  .bar nav { gap: 16px }
+  #how { padding-block: 38px }
+  .heroCopy h1 { font-size: clamp(40px, 11.7vw, 57px) }
+  #hero { height: 512px }
+  #valley, #workers { height: 288px }
+  #faq h2 { font-size: 30px }
+  #faq summary { font-size: 16px }
+  #valley { mask-image: linear-gradient(transparent, black 43%) }
+}
+@media (max-width: 360px) {
+  .bar nav { gap: 8px }
+  .bar .brand { font-size: 18px }
+}

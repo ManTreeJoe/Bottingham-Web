@@ -1,5 +1,5 @@
-const cacheName='bottingham-public-v1'
-const files=['/','/realm.css','/realm.js','/manifest.webmanifest','/crest.svg','/icon-180.png','/icon-192.png','/icon-512.png','/paper.svg','/0.ttf','/2.ttf','/6.ttf',...['shire','dusk','town','lane','mill','woods','apothecary'].map(n=>'/'+n+'.webp')]
+const cacheName='bottingham-public-v2'
+const files=['/','/demo/','/welcome.css','/realm.css','/realm.js','/manifest.webmanifest','/crest.svg','/icon-180.png','/icon-192.png','/icon-512.png','/paper.svg','/0.ttf','/2.ttf','/6.ttf',...['shire','dusk','town','lane','mill','woods','apothecary'].map(n=>'/'+n+'.webp')]
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('bottingham-public-')&&key!==cacheName)await caches.delete(key)

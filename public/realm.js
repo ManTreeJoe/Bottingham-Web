@@ -1,3 +1,5 @@
+// Keep existing Home Screen shortcuts pointing to the playable sample village.
+if(location.pathname==='/'&&location.hash==='#village')location.replace('/demo/#village')
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
 ;
 // Each step keeps one boot fixed in world space. The free boot passes it
@@ -1570,6 +1572,7 @@ function initHeroSky(sky){
  const {button,scene,layout,animate,loadScene,reduce,setLight}=sky
  const html=document.documentElement
  let goal=false,compact
+ try{goal=sessionStorage.getItem('villageSky')==='night'}catch{}
  function sync(){
   window.darkness=sky.night
   const night=String(sky.night>=.5)
@@ -1604,21 +1607,29 @@ function initHeroSky(sky){
   root.append(el)
   const actor=bannerWalker(el,i)
   actor.inspect=()=>{
-   window.selectDemoBot?.(i)
+   if(!window.selectDemoBot){
+    location.assign('/demo/#'+name.toLowerCase())
+    return
+   }
+   window.selectDemoBot(i)
    document.querySelector('#village')?.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'})
   }
   return actor
  })
  button.onclick=()=>{
   goal=!goal
+  try{sessionStorage.setItem('villageSky',goal?'night':'day')}catch{}
   setLight(goal)
   sync()
  }
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['style']})
  new ResizeObserver(resize).observe(scene)
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  document.body.classList.toggle('watching',!entry.isIntersecting)
+ }).observe(scene)
  reduce.onchange=()=>animate()
  document.addEventListener('visibilitychange',()=>animate())
- setLight(false,true)
+ setLight(goal,true)
  sync()
  resize()
  animate()
@@ -1632,6 +1643,7 @@ for(const el of document.querySelectorAll('[data-portrait]'))el.innerHTML=pixelB
 // A self-contained sample crew. Assignments and movement exist only in this scene.
 ;(()=>{
  const map=document.getElementById('demoMap'),canvas=document.getElementById('demoCanvas')
+ if(!map)return
  const detail=document.getElementById('demoDetail')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  const stage=document.createElement('div')
@@ -1821,7 +1833,9 @@ for(const el of document.querySelectorAll('[data-portrait]'))el.innerHTML=pixelB
   describe()
  }
  crew.forEach(attach)
- window.selectDemoBot(0)
+ const visitor=crew.findIndex(b=>location.hash==='#'+b.name.toLowerCase())
+ window.selectDemoBot(Math.max(0,visitor))
+ if(visitor>=0)document.querySelector('#village').scrollIntoView({behavior:'instant'})
  motion.addEventListener('change',()=>{dirty=true;for(const b of crew)b.drag=null})
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
   if(!visible&&entry.isIntersecting&&paint)requestAnimationFrame(frame)
@@ -1831,7 +1845,7 @@ for(const el of document.querySelectorAll('[data-portrait]'))el.innerHTML=pixelB
   const image=new Image()
   image.onload=()=>resolve(image)
   image.onerror=reject
-  image.src=name+'.webp'
+  image.src='/'+name+'.webp'
  }))).then(images=>{
   paint=villageArt(canvas,...images)
   requestAnimationFrame(frame)
@@ -1839,6 +1853,7 @@ for(const el of document.querySelectorAll('[data-portrait]'))el.innerHTML=pixelB
 })()
 ;(()=>{
  const menu=document.querySelector('#menu'),nav=document.querySelector('#mobileNav')
+ if(!menu)return
  function expand(open){
   menu.setAttribute('aria-expanded',String(open))
   menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')
@@ -1847,5 +1862,5 @@ for(const el of document.querySelectorAll('[data-portrait]'))el.innerHTML=pixelB
  menu.onclick=()=>expand(nav.hidden)
  document.addEventListener('click',e=>{if(!menu.contains(e.target))expand(false)})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){expand(false);menu.focus()}})
- if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 })()
+if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('/sw.js').catch(()=>{})
