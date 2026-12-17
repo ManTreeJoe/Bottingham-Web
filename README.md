@@ -1,6 +1,6 @@
 # Bottingham Web
 
-The coming-soon page lives at https://bottingham.com/. The interactive sample village lives at /demo/. Both use the same artwork. Nothing on this site signs in, stores a mailing list or connects to a local installation.
+The beta landing page lives at https://bottingham.com/. The interactive sample village lives at /demo/. Both use the same artwork. Nothing on this site signs in, stores a mailing list or connects to a local installation.
 
 ## Deployment
 

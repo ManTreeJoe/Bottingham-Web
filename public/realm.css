@@ -242,3 +242,7 @@ footer .brand{font-size:21px}
  .brand{font-size:19px}.heroCopy p{font-size:15px}
 }
 @media(display-mode:standalone){#install{display:none}}
+
+.brand .beta{font:700 10px/1.2 DM,sans-serif;letter-spacing:.09em;text-transform:uppercase;border:1px solid currentColor;border-radius:5px;color:var(--accent);padding:3px 5px}
+@media(max-width:540px){.bar .brand .beta{font-size:9px;padding:2px 3px}}
+@media(max-width:430px){.bar .brand img{display:none}}

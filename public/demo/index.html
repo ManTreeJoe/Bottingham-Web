@@ -8,17 +8,18 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bottingham">
-<title>Bottingham · Interactive village demo</title>
+<title>Bottingham Beta · Interactive village demo</title>
 <meta name="description" content="Turn AI tasks into a living medieval village. Meet the bots in an interactive demo, then bring them to your Windows or Mac desktop.">
 <link rel="icon" href="/crest.svg">
 <link rel="preload" href="/6.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/shire.webp" as="image">
 <link rel="stylesheet" href="/realm.css">
+<script defer src="/breeze.js"></script>
 <script defer src="/realm.js"></script>
 </head>
 <body id="top">
 <header><div class="wrap bar">
-<a href="/" class="brand"><img src="/crest.svg" width="35" height="40" alt="">Bottingham</a>
+<a href="/" class="brand"><img src="/crest.svg" width="35" height="40" alt="">Bottingham<span class="beta">Beta</span></a>
 <nav aria-label="Main"><a href="#village">Live demo</a><a href="#guide">How it works</a><a href="#faq">FAQ</a></nav>
 <div class="actions"><button id="skyToggle" aria-label="Switch to night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13A9 9 0 1 1 11 3.2 7 7 0 0 0 20.8 13Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <a class="cta" href="#download">Download<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
@@ -35,7 +36,7 @@
 </div>
 </section>
 <section class="wrap tour" id="village">
-<div class="sectionTitle"><div><small><b></b> Interactive demo</small><h2>Meet the villagers</h2></div><p>Pick a bot to see its task, or grab one and give it a toss. The village runs on sample tasks.</p></div>
+<div class="sectionTitle"><div><small><b></b> Interactive beta demo</small><h2>Meet the villagers</h2></div><p>Pick a bot to see its task, or grab one and give it a toss. The village runs on sample tasks.</p></div>
 <div class="mapTools"><span>Swipe to explore</span><button id="overview" aria-pressed="false">Full map</button><button id="follow">Find bot</button></div>
 <div class="scene"><div id="demoMap"><canvas id="demoCanvas" aria-label="Village with sample bot activity"></canvas></div><div id="demoDetail"></div></div>
 <noscript>Enable JavaScript to try the village demo.</noscript>
@@ -51,7 +52,7 @@
 <section id="install" class="wrap"><img width="62" height="62" src="/icon-180.png" alt=""><div><h3>Take the village with you</h3><p>Save this interactive demo to your Home Screen for offline visits.</p>
 <details><summary>How to install</summary><p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open Chrome’s menu and choose Install app or Add to Home screen. Let the village load online first.</p></details></div></section>
 <section id="download"><div class="wrap">
-<div class="kicker"><i></i>Desktop app<i></i></div><h2>Bring the village home</h2>
+<div class="kicker"><i></i>Desktop beta<i></i></div><h2>Bring the village home</h2>
 <div class="platforms">
 <a href="https://github.com/ManTreeJoe/Bottingham-Releases/releases/latest/download/Bottingham-Setup.exe"><svg viewBox="0 0 24 24"><path d="M2 5l9-1v7H2zm10-1 10-2v9H12zM2 12h9v8l-9-1zm10 0h10v10l-10-2z"/></svg><span>Windows<small>64-bit · EXE</small></span>↓</a>
 <a href="https://github.com/ManTreeJoe/Bottingham-Releases/releases/latest/download/Bottingham-Mac-arm64.zip"><svg viewBox="0 0 24 24"><path id="apple" d="M17 1c0 3-2 5-5 5 0-3 2-5 5-5ZM4 12C4 8 7 6 9 6c1 0 2 1 3 1 2 0 3-1 5-1 2 0 3 1 4 2-4 3-3 7 0 9-1 3-3 6-5 6-1 0-2-1-4-1-1 0-2 1-3 1-2 0-5-6-5-11Z"/></svg><span>Mac<small>Apple silicon · ZIP</small></span>↓</a>

@@ -1132,6 +1132,7 @@ function villageArt(canvas,texture,street,mill,herbalist,woods){
   if(clarity<1)c.drawImage(landscape,-360,0,1440,660)
   if(clarity>0){c.globalAlpha=clarity;c.drawImage(midday,-360,0,1440,660)}
   c.restore()
+  if(!motionPref.matches)paintBreeze(c,t,"district",nightLevel,texture)
   stations(t)
   bots.sort((a,b)=>Number(!!a.held)-Number(!!b.held)||a.y-b.y).forEach(b=>atFeet(b,()=>drawBot(b,t,nightLevel,villageSize(b))))
   for(const b of bots)if(b.handoff!=null)deliverScroll(b)
@@ -1534,6 +1535,7 @@ function current(points,t,near){
 }
 const motionSpeed=0.5
 function weather(t){
+ paintBreeze(ctx,t,"sky",ease(position))
  for(const [x,y,size] of hearths)smoke(x,y,size,t)
  for(const [x,y,size] of village)smoke(x,y,size,t)
  current(bends,t*motionSpeed,false)
